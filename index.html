@@ -5,10 +5,55 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Liebeswellen – Deine Stimme als Bild</title>
 <meta name="claude:search" content="Landingpage für ein persönliches Valentinstagsgeschenk: ein Bild mit der Schallwelle einer eigenen Sprachnachricht, das per NFC abspielt, wenn man das Handy daranhält. Besucher sehen Motive und Preise und können eine eigene Aufnahme wählen, um ihre Herzwelle zu sehen. Rosen-Video als Einstieg, dunkles Rot und zartes Rosé, feine Serifenschrift.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(fonts/Manrope-normal-300.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/Manrope-normal-400.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/Manrope-normal-600.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/PlayfairDisplay-italic-400.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/PlayfairDisplay-normal-400.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/PlayfairDisplay-normal-500.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 /* VOICE: zärtlich, persönlich, fein – für den einen Lieblingsmenschen
    IDEA: ein gerahmter Liebesbrief, den man hören kann
    PICTURE: Rosen-Video, dann der Rahmen mit Herzwelle; Bewegung nur auf dem Handy
@@ -183,9 +228,9 @@ input[type=text]{width:100%;min-height:50px;font:16px Manrope,sans-serif;padding
   <div class="try">
     <div class="ctrl">
       <div class="n"><i>1</i><div><strong>Motiv und Text wählen</strong><input id="txt" type="text" value="Ich liebe dich" maxlength="40" aria-label="Euer Text auf dem Bild"><span class="mark">Probier es aus – rechts siehst du dein Bild.</span></div></div>
-      <div class="n"><i>2</i><div><strong>Bestellen – mit deiner Handynummer</strong>So wissen wir, welche Sprachnachricht zu deinem Bild gehört.</div></div>
-      <div class="n"><i>3</i><div><strong>Sprachnachricht per WhatsApp schicken</strong>In WhatsApp aufnehmen – oder eine vorhandene Nachricht gedrückt halten und weiterleiten. Länge: <b>bis zu 60 Sekunden</b>.<a class="btn wa" href="https://wa.me/491759519409?text=Hallo%20Liebeswellen%2C%20hier%20kommt%20meine%20Sprachnachricht%20f%C3%BCr%20mein%20Bild.%20Mein%20Name%3A%20" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Sprachnachricht per WhatsApp senden</a><span class="mark">WhatsApp: 0175 9519409 · Falls etwas unklar ist, melden wir uns kurz bei dir.</span></div></div>
-      <a class="btn main" href="#preise">Weiter zu Größe &amp; Preis</a>
+      <div class="n"><i>2</i><div><strong>Bestellen und bezahlen</strong>Motiv und Größe wählen, dann sicher bezahlen – mit deiner Handynummer, damit wir die Sprachnachricht zuordnen können.</div></div>
+      <div class="n"><i>3</i><div><strong>Sprachnachricht per WhatsApp schicken</strong>In WhatsApp aufnehmen – oder eine vorhandene Nachricht gedrückt halten und weiterleiten. Länge: <b>bis zu 60 Sekunden</b>.<a class="btn wa" href="https://wa.me/491759519409?text=Hallo%20Liebeswellen%2C%20hier%20kommt%20meine%20Sprachnachricht%20f%C3%BCr%20mein%20Bild.%20Mein%20Name%3A%20" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Sprachnachricht per WhatsApp senden</a><span class="mark">Falls etwas unklar ist, melden wir uns kurz bei dir.</span></div></div>
+      <a class="btn main" href="#preise">Jetzt bestellen</a>
     </div>
     <div class="out"><svg class="w" id="myWave" viewBox="-135 -120 270 265" role="img" aria-label="Beispiel einer Liebeswelle in Herzform"></svg><b id="myTxt">Ich liebe dich</b><svg class="tap" data-c="#5a0f22" viewBox="0 0 60 40" aria-hidden="true"></svg></div>
   </div>
@@ -194,26 +239,51 @@ input[type=text]{width:100%;min-height:50px;font:16px Manrope,sans-serif;padding
 <style>
 #preise{background:var(--red);color:var(--rose)}
 #preise .intro{color:var(--rose);opacity:.85}
-.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:42px;max-width:900px}
-.price{border:1px solid rgba(246,226,222,.25);border-radius:24px;padding:34px;background:rgba(0,0,0,.12)}
-.price.top{border-color:var(--rose)}
-.price h3{font-size:26px}
-.price .eur{font:400 48px "Playfair Display",Georgia,serif;margin:6px 0 10px;white-space:nowrap}
-.price ul{padding-left:18px;margin:0 0 24px;opacity:.9}
-.price li{margin:4px 0}
-.count{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px;align-items:baseline}
-.count b{font:400 38px "Playfair Display",Georgia,serif}
-@media(max-width:700px){.pgrid{grid-template-columns:1fr}}
+.olbl{font:600 13px Manrope,sans-serif;letter-spacing:.08em;text-transform:none;opacity:.8;margin:38px 0 14px}
+.mopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:900px}
+.opt{position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt .box{display:flex;align-items:center;gap:14px;border:1px solid rgba(246,226,222,.3);border-radius:18px;padding:14px;transition:border-color .2s,background .2s;min-height:64px}
+.opt input:checked+.box{border-color:var(--rose);background:rgba(246,226,222,.1)}
+.opt input:focus-visible+.box{outline:2px solid #e9a9b2;outline-offset:2px}
+.sw{flex:none;width:44px;height:58px;border-radius:3px;border:4px solid #1a0d10;display:grid;place-items:center}
+.sw svg{width:80%}
+.opt b{font:400 19px "Playfair Display",Georgia,serif}
+.sopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:900px}
+.sopts .box{display:block;padding:26px 28px}
+.sopts h3{font-size:24px}
+.sopts .eur{font:400 44px "Playfair Display",Georgia,serif;margin:4px 0 8px;white-space:nowrap}
+.sopts ul{padding-left:18px;margin:0;opacity:.9;font-size:15px}
+.sopts li{margin:3px 0}
+.pay{margin-top:34px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:900px}
+.pay .btn{min-height:58px;font-size:16px;padding:0 34px}
+.pay small{opacity:.8;font-size:14px}
+#payMsg{font-size:15px;min-height:1.4em;margin:0}
+.count{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px;align-items:baseline}
+.count b{font:400 34px "Playfair Display",Georgia,serif}
+@media(max-width:700px){.mopts,.sopts{grid-template-columns:1fr}.pay .btn{width:100%}}
 </style>
 <section class="band" id="preise"><div class="wrap">
   <h2>Ein Geschenk, das bleibt</h2>
   <p class="intro">Nur für deinen Lieblingsmenschen gemacht – hochwertig gedruckt, mit deiner Nachricht im Bild. Die Audiodatei bekommst du zusätzlich, für immer.</p>
-  <div class="pgrid">
-    <div class="price"><h3>Kunstdruck A4</h3><div class="eur">49 €</div><ul><li>Premium-Papier, matt</li><li>Inkl. bespieltem Chip mit deiner persönlichen Nachricht, fertig montiert</li><li>Für deinen eigenen Rahmen</li></ul><a class="btn light" href="#probieren">Gestalten</a></div>
-    <div class="price top"><h3>Gerahmt 30 × 40</h3><div class="eur">69 €</div><ul><li>Fertig gerahmt, sofort aufhängbar</li><li>Inkl. bespieltem Chip mit deiner persönlichen Nachricht, fertig montiert</li><li>In Geschenkverpackung</li></ul><a class="btn light" href="#probieren">Gestalten</a></div>
+  <p class="olbl">1 · Dein Motiv</p>
+  <div class="mopts" role="radiogroup" aria-label="Motiv">
+    <label class="opt"><input type="radio" name="motiv" value="rose" checked><span class="box"><span class="sw" style="background:#f6e2de"><svg viewBox="0 0 24 22"><path d="M12 21C4 15 1 11 1 6.8A5.5 5.5 0 0 1 12 4a5.5 5.5 0 0 1 11 2.8C23 11 20 15 12 21Z" fill="none" stroke="#5a0f22" stroke-width="1.6"/></svg></span><b>Rosé</b></span></label>
+    <label class="opt"><input type="radio" name="motiv" value="dunkelrot"><span class="box"><span class="sw" style="background:#4a0b1a"><svg viewBox="0 0 24 22"><path d="M12 21C4 15 1 11 1 6.8A5.5 5.5 0 0 1 12 4a5.5 5.5 0 0 1 11 2.8C23 11 20 15 12 21Z" fill="none" stroke="#f6e2de" stroke-width="1.6"/></svg></span><b>Dunkelrot</b></span></label>
+    <label class="opt"><input type="radio" name="motiv" value="herzwelle"><span class="box"><span class="sw" style="background:#f6e2de"><svg viewBox="0 0 24 14"><g fill="#5a0f22"><circle cx="3" cy="7" r="1.6"/><circle cx="7" cy="5" r="1.6"/><circle cx="7" cy="9" r="1.6"/><circle cx="11" cy="3" r="1.6"/><circle cx="11" cy="7" r="1.6"/><circle cx="11" cy="11" r="1.6"/><circle cx="15" cy="5" r="1.6"/><circle cx="15" cy="9" r="1.6"/><circle cx="19" cy="7" r="1.6"/></g></svg></span><b>Herzwelle</b></span></label>
+  </div>
+  <p class="olbl">2 · Deine Größe</p>
+  <div class="sopts" role="radiogroup" aria-label="Größe">
+    <label class="opt"><input type="radio" name="size" value="a4"><span class="box"><h3>Kunstdruck A4</h3><div class="eur">49 €</div><ul><li>Premium-Papier, matt</li><li>Inkl. bespieltem Chip mit deiner persönlichen Nachricht, fertig montiert</li><li>Für deinen eigenen Rahmen</li></ul></span></label>
+    <label class="opt"><input type="radio" name="size" value="rahmen" checked><span class="box"><h3>Gerahmt 30 × 40</h3><div class="eur">69 €</div><ul><li>Fertig gerahmt, sofort aufhängbar</li><li>Inkl. bespieltem Chip mit deiner persönlichen Nachricht, fertig montiert</li><li>In Geschenkverpackung</li></ul></span></label>
+  </div>
+  <div class="pay">
+    <a class="btn light" id="payBtn" href="#">Weiter zur sicheren Bezahlung · 69 €</a>
+    <small>Versandkostenfrei in Deutschland · PayPal, Apple Pay, Google Pay, Karte oder Klarna. Deinen Text fürs Bild und deine Handynummer gibst du beim Bezahlen ein.</small>
+    <p id="payMsg" role="status"></p>
   </div>
   <div class="count" aria-live="polite"><span>Bestellschluss für den Valentinstag in</span><b id="cd">–</b></div>
-  <p class="mark" style="color:var(--rose);opacity:.7">Preise vorläufig · Bestellschluss 7. Februar 2027</p>
+  <p class="mark" style="color:var(--rose);opacity:.7">Bestellschluss 7. Februar 2027</p>
 </div></section>
 
 <style>
@@ -228,7 +298,7 @@ details p{margin:10px 0 0;color:var(--soft)}
 <section class="band" id="fragen"><div class="wrap">
   <h2>Häufige Fragen</h2>
   <div class="faq">
-    <details><summary>Wie kommt meine Aufnahme zu euch?</summary><p>Per WhatsApp: Nach der Bestellung tippst du auf „Sprachnachricht per WhatsApp senden“ – oder schreibst an 0175 9519409. Über deine Handynummer ordnen wir die Nachricht deinem Bild zu.</p></details>
+    <details><summary>Wie kommt meine Aufnahme zu euch?</summary><p>Per WhatsApp: Nach dem Bezahlen tippst du auf „Sprachnachricht per WhatsApp senden“ und schickst sie uns. Über deine Handynummer ordnen wir die Nachricht deinem Bild zu.</p></details>
     <details><summary>Wie lang darf meine Nachricht sein?</summary><p>Bis zu 60 Sekunden. Die schönsten Liebeswellen entstehen aus wenigen, ehrlichen Sätzen – ein „Ich liebe dich“ reicht schon.</p></details>
     <details><summary>Wo halte ich das Handy hin?</summary><p>Unten rechts im Bild ist ein kleines Symbol mit Herz, Welle und Handy. Genau dort sitzt der Chip.</p></details>
     <details><summary>Funktioniert das mit jedem Handy?</summary><p>Mit allen aktuellen iPhones und fast allen Android-Handys – ohne App. Für ältere Handys ist auf der Rückseite zusätzlich ein kleiner QR-Code.</p></details>
@@ -250,7 +320,44 @@ footer a{color:var(--rose)}
   <h2>Manche Worte sollte man <em>öfter</em> hören.</h2>
   <a class="btn light" href="#probieren">Meine Liebeswelle gestalten</a>
 </section>
-<footer><span>© 2027 Liebeswellen · liebeswellen.de</span><span><a href="#">Impressum</a> · <a href="#">Datenschutz</a> · <a href="#">AGB</a></span></footer>
+<style>
+.legal{background:#2a050e;color:var(--rose);padding:40px max(5vw,18px) 10px;font-size:15px}
+.legal .wrap{max-width:820px}
+.legal details{border-bottom:1px solid rgba(246,226,222,.18)}
+.legal summary{font-size:18px}
+.legal p,.legal h5{color:var(--rose);opacity:.85}
+.legal h5{font:600 14px Manrope,sans-serif;margin:16px 0 4px;opacity:1}
+.legal a{color:var(--rose)}
+</style>
+<div class="legal"><div class="wrap">
+  <details id="impressum"><summary>Impressum</summary>
+    <p>Angaben gemäß § 5 DDG</p>
+    <p>Sebastian Roloff<br>Liebeswellen<br>Elisabethstraße 30<br>18273 Güstrow</p>
+    <p>Telefon: 0160 3857919<br>E-Mail: <span id="mail">folgt</span></p>
+    <h5>Umsatzsteuer</h5><p>Kein Ausweis der Umsatzsteuer, da Kleinunternehmer gemäß § 19 Abs. 1 UStG.</p>
+    <h5>Verantwortlich nach § 18 Abs. 2 MStV</h5><p>Sebastian Roloff, Anschrift wie oben.</p>
+    <h5>Verbraucherstreitbeilegung</h5><p>Wir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+  </details>
+  <details id="agb"><summary>Verkaufsbedingungen</summary>
+    <p><strong>Geltung.</strong> Diese Bedingungen gelten für alle Bestellungen über liebeswellen.de bei Sebastian Roloff, Liebeswellen, Elisabethstraße 30, 18273 Güstrow.</p>
+    <p><strong>Vertragsschluss.</strong> Mit dem Abschluss der Bezahlung gibst du eine verbindliche Bestellung ab. Der Vertrag kommt mit unserer Bestätigung per E-Mail zustande.</p>
+    <p><strong>Preise und Versand.</strong> Alle Preise sind Endpreise. Kein Ausweis der Umsatzsteuer gemäß § 19 UStG. Der Versand innerhalb Deutschlands ist kostenfrei. Die Zahlung erfolgt über Stripe.</p>
+    <p><strong>Deine Sprachnachricht.</strong> Nach der Bestellung schickst du uns deine Sprachnachricht (bis zu 60 Sekunden) per WhatsApp. Du versicherst, dass du die Rechte an der Aufnahme hast. Wir verwenden sie ausschließlich für dein Bild.</p>
+    <p><strong>Lieferung.</strong> Wir fertigen dein Bild nach Eingang von Zahlung und Sprachnachricht individuell an und versenden es in der Regel innerhalb von 5 Werktagen. Für den Valentinstag gilt: Bestellung und Sprachnachricht bis zum 7. Februar.</p>
+    <p><strong>Widerrufsrecht.</strong> Da jedes Bild nach deinen Vorgaben und mit deiner persönlichen Sprachnachricht angefertigt wird, besteht kein Widerrufsrecht (§ 312g Abs. 2 Nr. 1 BGB).</p>
+    <p><strong>Gewährleistung.</strong> Es gelten die gesetzlichen Regelungen. Kommt dein Bild beschädigt an oder funktioniert der Chip nicht, ersetzen wir es kostenlos.</p>
+  </details>
+  <details id="datenschutz"><summary>Datenschutzerklärung</summary>
+    <h5>Verantwortlicher</h5><p>Sebastian Roloff, Liebeswellen, Elisabethstraße 30, 18273 Güstrow.</p>
+    <h5>Hosting</h5><p>Die Website wird über GitHub Pages (GitHub Inc., USA) bereitgestellt. Beim Aufruf werden technisch notwendige Daten (u. a. IP-Adresse, Zeitpunkt, aufgerufene Seite, Browsertyp) verarbeitet. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO. Eine Übermittlung in die USA erfolgt auf Grundlage des EU-US Data Privacy Framework.</p>
+    <h5>Bestellung und Zahlung</h5><p>Die Zahlung wickelt Stripe Payments Europe Ltd., Dublin, Irland, ab. Dabei verarbeiten wir Name, Lieferadresse, E-Mail, Handynummer sowie deine Angaben für das Bild zur Abwicklung des Vertrags (Art. 6 Abs. 1 lit. b DSGVO).</p>
+    <h5>Sprachnachricht per WhatsApp</h5><p>Deine Sprachnachricht empfangen wir über WhatsApp (WhatsApp Ireland Ltd., Dublin, Irland). Wir speichern sie, um daraus dein Bild und die Abspielseite zu erstellen. Die Abspielseite liegt unter einer nicht öffentlich auffindbaren Adresse. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
+    <h5>Schriften und Cookies</h5><p>Schriften werden von unserem eigenen Server geladen. Wir setzen keine Cookies und kein Tracking ein.</p>
+    <h5>Deine Rechte</h5><p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie ein Beschwerderecht bei einer Datenschutzaufsichtsbehörde.</p>
+    <p>Stand: Dezember 2026</p>
+  </details>
+</div></div>
+<footer><span>© 2027 Liebeswellen · liebeswellen.de</span><span><a href="#impressum">Impressum</a> · <a href="#agb">Verkaufsbedingungen</a> · <a href="#datenschutz">Datenschutz</a></span></footer>
 
 <script>
 {
@@ -302,6 +409,12 @@ const my=document.getElementById('myWave');
 heart(my,amps(42,120),'#e7a2ad','#5a0f22');
 const txt=document.getElementById('txt'),myTxt=document.getElementById('myTxt');
 txt.addEventListener('input',()=>{myTxt.textContent=txt.value||' '});
+const LINKS={rose_a4:'',rose_rahmen:'',dunkelrot_a4:'',dunkelrot_rahmen:'',herzwelle_a4:'',herzwelle_rahmen:''};
+const payBtn=document.getElementById('payBtn'),payMsg=document.getElementById('payMsg');
+function upd(){const m=document.querySelector('input[name=motiv]:checked').value,z=document.querySelector('input[name=size]:checked').value,u=LINKS[m+'_'+z];payBtn.textContent='Weiter zur sicheren Bezahlung · '+(z==='a4'?'49':'69')+' €';payBtn.href=u||'#';payMsg.textContent=''}
+document.querySelectorAll('input[name=motiv],input[name=size]').forEach(r=>r.addEventListener('change',upd));upd();
+payBtn.addEventListener('click',e=>{if(payBtn.getAttribute('href')==='#'){e.preventDefault();payMsg.textContent='Die Bezahlung wird gerade eingerichtet – bald geht es hier direkt los.'}});
+document.querySelectorAll('a[href="#impressum"],a[href="#agb"],a[href="#datenschutz"]').forEach(a=>a.addEventListener('click',()=>{const el=document.getElementById(a.getAttribute('href').slice(1));if(el)el.open=true}));
 const end=new Date(2027,1,7,23,59,59);
 function tick(){const ms=end-new Date(),el=document.getElementById('cd');if(ms<=0){el.textContent='leider vorbei';return}el.textContent=`${Math.floor(ms/864e5)} Tagen, ${Math.floor(ms/36e5)%24} Std.`}
 tick();setInterval(tick,60000);
