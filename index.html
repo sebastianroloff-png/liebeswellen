@@ -41,8 +41,9 @@ h3{font-weight:400}
 <style>
 .hero{position:relative;background:var(--red2);color:var(--rose)}
 .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;z-index:0}
-.stick video{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;transform:scale(var(--sc,1.06));filter:brightness(var(--br,1)) blur(var(--bl,0px)) saturate(1.05)}
-.stick .tint{position:absolute;inset:0;background:radial-gradient(120% 90% at 70% 35%,#7a1630,#5a0f22 50%,#2a050e);opacity:var(--wo,0);mix-blend-mode:multiply}
+.stick video{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;transform:translateZ(0) scale(var(--sc,1.06));will-change:transform}
+.stick .dim{position:absolute;inset:0;background:#14030a;opacity:var(--dm,0);will-change:opacity}
+.stick .tint{position:absolute;inset:0;will-change:opacity;background:radial-gradient(120% 90% at 70% 35%,#7a1630,#5a0f22 50%,#2a050e);opacity:var(--wo,0)}
 .stick .veil{position:absolute;inset:0;background:radial-gradient(90% 80% at 50% 45%,transparent 35%,#1e040b 100%),linear-gradient(180deg,rgba(30,4,11,.4),transparent 25%,transparent 70%,#1e040b)}
 .over{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh}
 .open{height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:space-between}
@@ -54,6 +55,7 @@ h3{font-weight:400}
 .whisper{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:var(--wh,1);padding:0 18px}
 .cue{text-align:center;padding-bottom:5vh;opacity:var(--wh,1)}
 .whisper p{font:italic 400 clamp(30px,4.6vw,58px) "Playfair Display",Georgia,serif;margin:0;text-shadow:0 2px 30px rgba(0,0,0,.7)}
+.whisper p.sub{font:italic 400 clamp(16px,1.7vw,22px) "Playfair Display",Georgia,serif;margin-top:clamp(14px,2vh,22px);opacity:.88;line-height:1.5;max-width:34em}
 .cue span{display:inline-block;width:24px;height:40px;border:1px solid var(--rose);border-radius:14px;position:relative}
 .cue span::after{content:"";position:absolute;left:50%;top:8px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:var(--rose);animation:sc 2s infinite}
 @keyframes sc{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
@@ -89,7 +91,7 @@ h3{font-weight:400}
 <header class="hero" id="hero">
   <div class="stick" aria-hidden="true">
     <video id="rv" src="rosen.mp4" poster="rosen.jpg" autoplay muted loop playsinline preload="auto"></video>
-    <div class="tint"></div><div class="veil"></div>
+    <div class="dim"></div><div class="tint"></div><div class="veil"></div>
   </div>
   <div class="over">
     <div class="open">
@@ -97,7 +99,7 @@ h3{font-weight:400}
         <a class="logo" href="#hero">Liebeswellen.de</a>
         <nav aria-label="Hauptmenü"><a href="#so">So geht's</a><a href="#motive">Motive</a><a href="#probieren">Deine Welle</a><a href="#preise">Preise</a><a href="#fragen">Fragen</a></nav>
       </div>
-      <div class="whisper"><p>Für deinen Lieblingsmenschen.</p></div>
+      <div class="whisper"><p>Für deinen Lieblingsmenschen.</p><p class="sub">Deine Stimme wird zum Bild – geformt aus deiner persönlichen Nachricht.<br>Ein Unikat. Einzigartig wie dein Lieblingsmensch.</p></div>
       <div class="cue"><span></span></div>
     </div>
     <div class="hgrid" id="top">
@@ -305,8 +307,9 @@ function tick(){const ms=end-new Date(),el=document.getElementById('cd');if(ms<=
 tick();setInterval(tick,60000);
 
 const hero=document.getElementById('hero'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function sc(){const p=Math.min(1,Math.max(0,scrollY/innerHeight)),h=hero.style;h.setProperty('--sc',(1.06+.1*p).toFixed(3));h.setProperty('--br',(1-.45*p).toFixed(3));h.setProperty('--bl',(p*7).toFixed(1)+'px');h.setProperty('--wo',(p*.7).toFixed(3));h.setProperty('--wh',Math.max(0,1-p*3).toFixed(3));h.setProperty('--ho',Math.min(1,Math.max(0,(p-.1)/.32)).toFixed(3))}
-if(!reduce){addEventListener('scroll',sc,{passive:true});sc()}else{const h=hero.style;h.setProperty('--br','.4');h.setProperty('--wo','.85');document.getElementById('rv').pause()}
+let tk=false;function sc(){if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;sc2()})}
+function sc2(){const p=Math.min(1,Math.max(0,scrollY/innerHeight)),h=hero.style;h.setProperty('--sc',(1.06+.06*p).toFixed(3));h.setProperty('--dm',(.42*p).toFixed(3));h.setProperty('--wo',(p*.5).toFixed(3));h.setProperty('--wh',Math.max(0,1-p*3).toFixed(3));h.setProperty('--ho',Math.min(1,Math.max(0,(p-.1)/.32)).toFixed(3))}
+if(!reduce){addEventListener('scroll',sc,{passive:true});sc2()}else{const h=hero.style;h.setProperty('--dm','.5');h.setProperty('--wo','.85');document.getElementById('rv').pause()}
 }
 </script>
 </body>
