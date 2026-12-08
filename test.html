@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Eure Liebeswelle</title>
+<meta name="claude:search" content="Abspielseite einer Liebeswelle: Auf dunkelrotem Grund steht eine Herz-Schallwelle; ein Tipp auf den Knopf spielt eine persönliche Sprachnachricht ab und das Herz bewegt sich im Takt der Stimme. Diese Seite öffnet sich, wenn man das Handy an das Bild hält.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Manrope:wght@300;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: still, intim  IDEA: das Bild an der Wand wird hörbar  PICTURE: Herzwelle, die mit der Stimme atmet
+   COLOUR+TYPE: Dunkelrot + Rosé, Playfair + Manrope  LAYOUT: eine Bühne, ein Knopf */
+:root{color-scheme:dark;--rose:#f6e2de}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(120% 90% at 50% 30%,#7a1630,#5a0f22 50%,#2a050e);color:var(--rose);font:300 16px/1.5 Manrope,system-ui,sans-serif;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom));text-align:center}
+svg{width:min(78vw,420px);height:auto}
+h1{font:italic 400 clamp(30px,8vw,44px) "Playfair Display",Georgia,serif;margin:18px 0 4px}
+.names{font-size:12px;letter-spacing:.3em;opacity:.75}
+button{margin-top:34px;width:84px;height:84px;border-radius:50%;border:1px solid var(--rose);background:rgba(246,226,222,.08);color:var(--rose);display:grid;place-items:center;cursor:pointer;transition:transform .2s,background .2s}
+button:active{transform:scale(.95)}
+button:focus-visible{outline:2px solid #e9a9b2;outline-offset:4px}
+.hint{margin-top:14px;font-size:14px;opacity:.7;min-height:1.5em}
+.brand{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:0;right:0;font-size:12px;letter-spacing:.06em;opacity:.5}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<svg id="h" viewBox="-135 -120 270 265" role="img" aria-label="Herzförmige Schallwelle eurer Sprachnachricht"></svg>
+<h1>Ich liebe dich</h1>
+<div class="names">ANNA &amp; JONAS · 14.02.2027</div>
+<button id="b" type="button" aria-label="Sprachnachricht abspielen"><svg id="ic" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#f6e2de"/></svg></button>
+<div class="hint" id="hint">Tippen zum Anhören</div>
+<div class="brand">Liebeswellen.de</div>
+<audio id="a" src="stimme.mp3" preload="auto"></audio>
+<script>
+{
+const A=[0.07, 0.07, 0.071, 0.07, 0.07, 0.07, 0.137, 0.795, 1.0, 0.884, 0.694, 0.465, 0.2, 0.725, 0.608, 0.311, 0.512, 0.53, 0.401, 0.142, 0.193, 0.354, 0.505, 0.579, 0.652, 0.901, 0.671, 0.181, 0.433, 0.734, 0.488, 0.268, 0.07, 0.309, 0.67, 0.536, 0.295, 0.149, 0.248, 0.424, 0.243, 0.138, 0.095, 0.127, 0.07, 0.07, 0.098, 0.19, 0.865, 0.729, 0.376, 0.219, 0.308, 0.778, 0.223, 0.561, 0.833, 0.742, 0.669, 0.61, 0.447, 0.19, 0.538, 0.678, 0.39, 0.213, 0.097, 0.07, 0.07, 0.07, 0.081, 0.07],n=A.length,svg=document.getElementById('h'),lines=[];
+let defs='<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2de"/><stop offset="1" stop-color="#e7a2ad"/></linearGradient></defs>',p='';
+const geo=[];
+for(let i=0;i<n;i++){const t=i/n*Math.PI*2,x=16*Math.sin(t)**3,y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));const px=x*5.4,py=y*5.4,l=Math.hypot(px,py+10)||1;geo.push([px,py,px/l,(py+10)/l]);}
+function draw(scales,lit){let s='';for(let i=0;i<n;i++){const [px,py,ox,oy]=geo[i],h=(6+A[i]*30)*scales[i];s+=`<line x1="${(px-ox*h*.35).toFixed(1)}" y1="${(py-oy*h*.35).toFixed(1)}" x2="${(px+ox*h).toFixed(1)}" y2="${(py+oy*h).toFixed(1)}" stroke="url(#g)" stroke-width="3" stroke-linecap="round" opacity="${i<lit?1:.55}"/>`}svg.innerHTML=defs+s}
+draw(new Array(n).fill(1),n);
+const a=document.getElementById('a'),b=document.getElementById('b'),hint=document.getElementById('hint'),ic=document.getElementById('ic');
+let ctx,an,buf,raf;
+const PLAY='<path d="M8 5v14l11-7z" fill="#f6e2de"/>',PAUSE='<path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="#f6e2de"/>';
+function loop(){let lvl=0;if(an){an.getByteTimeDomainData(buf);let m=0;for(const v of buf){const d=Math.abs(v-128);if(d>m)m=d}lvl=m/128}
+ const prog=a.duration?a.currentTime/a.duration:0,lit=Math.round(prog*n),sc=[];
+ for(let i=0;i<n;i++){const near=Math.max(0,1-Math.abs(i-lit)/10);sc.push(1+lvl*1.1*(.35+.65*near))}
+ draw(sc,lit);raf=requestAnimationFrame(loop)}
+b.addEventListener('click',async()=>{
+ try{
+  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();const src=ctx.createMediaElementSource(a);an=ctx.createAnalyser();an.fftSize=512;buf=new Uint8Array(an.fftSize);src.connect(an);an.connect(ctx.destination)}
+  if(ctx.state==='suspended')await ctx.resume();
+  if(a.paused){await a.play();ic.innerHTML=PAUSE;hint.textContent='';cancelAnimationFrame(raf);loop()}else{a.pause();ic.innerHTML=PLAY;hint.textContent='Pausiert'}
+ }catch(e){hint.textContent='Bitte noch einmal tippen.'}
+});
+a.addEventListener('ended',()=>{cancelAnimationFrame(raf);ic.innerHTML=PLAY;hint.textContent='Nochmal hören';draw(new Array(n).fill(1),n)});
+}
+</script></body></html>
