@@ -150,7 +150,7 @@ h3{font-weight:400}
     <div class="open">
       <div class="nav">
         <a class="logo" href="#hero">SmartMemories.de</a>
-        <nav aria-label="Anlässe"><a href="./">Valentinstag</a><a href="#set" class="on" aria-current="page">Hochzeit</a><span class="soon">Muttertag<i>bald</i></span><a href="./#preise">Für jeden Tag</a></nav>
+        <nav aria-label="Anlässe"><a href="./">Valentinstag</a><a href="#set" class="on" aria-current="page">Hochzeit</a><a href="muttertag.html">Muttertag</a><a href="./#preise">Für jeden Tag</a></nav>
       </div>
       <div class="whisper"><p>Für euren schönsten Tag.</p><p class="sub">Euer Ja-Wort wird zum Bild – geformt aus euren eigenen Stimmen.<br>Für immer an der Wand. Für immer zum Anhören.</p></div>
       <div class="cue"><span></span></div>
@@ -327,7 +327,7 @@ input[type=text]{width:100%;min-height:50px;font:16px Manrope,sans-serif;padding
     <label class="opt"><input type="radio" name="size" value="rahmen" checked><span class="box"><h3>Gerahmt 30&nbsp;×&nbsp;40</h3><div class="eur">69&nbsp;€</div><ul><li>Fertig gerahmt, sofort aufhängbar</li><li>Inkl. bespieltem Chip mit deiner persönlichen Nachricht, unsichtbar im Rahmen</li><li>In Geschenkverpackung</li></ul></span></label>
   </div>
   <div class="pay">
-    <a class="btn light" id="payBtn" href="#">Weiter zur sicheren Bezahlung · 69&nbsp;€</a>
+    <a class="btn light" id="payBtn" href="#">Sicher bezahlen · 69&nbsp;€</a>
     <small>Versandkostenfrei in Deutschland · Karte, PayPal, Apple Pay, Google Pay oder Klarna. Deinen Text fürs Bild und deine Handynummer gibst du beim Bezahlen ein.</small>
     <p id="payMsg" role="status"></p>
   </div>
@@ -500,7 +500,7 @@ const txt=document.getElementById('txt'),myTxt=document.getElementById('myTxt');
 txt.addEventListener('input',()=>{myTxt.textContent=txt.value||' '});
 const LINKS={a4:'https://buy.stripe.com/9B65kC8eVfyh8UK2mF5Ne00',rahmen:'https://buy.stripe.com/9B6fZgbr7gCl5Iy9P75Ne01'};
 const payBtn=document.getElementById('payBtn'),payMsg=document.getElementById('payMsg');
-function upd(){const m=document.querySelector('input[name=motiv]:checked').value,z=document.querySelector('input[name=size]:checked').value,u=LINKS[z]?LINKS[z]+'?client_reference_id=hochzeit-'+m:'';payBtn.textContent='Weiter zur sicheren Bezahlung · '+(z==='a4'?'49':'69')+'\u00a0€';payBtn.href=u||'#';payMsg.textContent=''}
+function upd(){const m=document.querySelector('input[name=motiv]:checked').value,z=document.querySelector('input[name=size]:checked').value,u=LINKS[z]?LINKS[z]+'?client_reference_id=hochzeit-'+m:'';payBtn.textContent='Sicher bezahlen · '+(z==='a4'?'49':'69')+'\u00a0€';payBtn.href=u||'#';payMsg.textContent=''}
 document.querySelectorAll('input[name=motiv],input[name=size]').forEach(r=>r.addEventListener('change',upd));upd();
 payBtn.addEventListener('click',e=>{if(payBtn.getAttribute('href')==='#'){e.preventDefault();payMsg.textContent='Die Bezahlung wird gerade eingerichtet – bald geht es hier direkt los.'}});
 document.querySelectorAll('a[href="#impressum"],a[href="#agb"],a[href="#datenschutz"]').forEach(a=>a.addEventListener('click',()=>{const el=document.getElementById(a.getAttribute('href').slice(1));if(el)el.open=true}));
