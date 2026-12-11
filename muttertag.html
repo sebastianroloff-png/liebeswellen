@@ -82,6 +82,16 @@ h3{font-weight:400}
 @media(max-width:820px){.stick video{inset:0!important;width:100%!important;height:100%!important;transform:translateZ(0)!important;will-change:auto}.stick{height:100lvh}}
 html,body{overflow-x:clip;max-width:100%}.hero,.over,.hgrid{overflow-x:clip}
 .pv-u{display:none}@media(max-width:760px){.pv-r{display:none}.pv-u{display:inline}}
+.zoomable{cursor:zoom-in;position:relative}.zhint{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:5px;background:rgba(20,8,12,.72);color:#fff;font-size:11px;letter-spacing:.04em;padding:5px 9px 5px 7px;border-radius:99px;pointer-events:none;backdrop-filter:blur(4px)}.zhint svg{width:13px;height:13px}
+#lb{position:fixed;inset:0;z-index:999;background:rgba(14,5,8,.94);display:none;overflow:auto;-webkit-overflow-scrolling:touch}#lb.on{display:block}
+#lb .in{min-height:100%;display:flex;align-items:center;justify-content:center;padding:56px 14px 40px;box-sizing:border-box}
+#lb img{max-width:100%;max-height:calc(100vh - 110px);width:auto;height:auto;cursor:zoom-in;box-shadow:0 30px 80px -20px #000;border-radius:2px}
+#lb.big .in{display:block;padding:56px 0 40px}#lb.big img{max-width:none;max-height:none;cursor:zoom-out}
+#lb .x{position:fixed;top:12px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:24px;line-height:42px;cursor:pointer;z-index:2}
+#lb .lbcap{position:fixed;left:0;right:0;bottom:12px;text-align:center;color:rgba(255,255,255,.75);font-size:13px;pointer-events:none}
+.lupe{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:38px}.lupe figure{margin:0}.lupe img{width:100%;height:auto;display:block;border-radius:10px}.lupe figcaption{font-size:14px;color:var(--soft);margin-top:8px;text-align:center}
+.lupehead{margin-top:56px;text-align:center}.lupehead h3{font:400 clamp(24px,3vw,34px) "Playfair Display",Georgia,serif;margin:0 0 8px}.lupehead p{margin:0 auto;max-width:620px;color:var(--soft)}
+@media(max-width:760px){.lupe{grid-template-columns:1fr;gap:18px}}
 </style>
 </head>
 <body>
@@ -218,10 +228,10 @@ html,body{overflow-x:clip;max-width:100%}.hero,.over,.hgrid{overflow-x:clip}
   <h2>Vier Motive für Mama</h2>
   <p class="intro wide">Hände erzählen, was Worte manchmal nicht schaffen. Und unten auf jedem Bild: das Herz aus deiner Stimme.</p>
   <div class="mtgrid">
-    <div class="mtcard"><div class="fr"><img src="mt_haende.jpg" alt="Babyhand in Mamas Hand, darunter ein Herz aus einer Stimme" loading="lazy"></div><h3>Kleine Hand</h3><p>Für junge Familien – auch von Papa im Namen der Kleinen.</p></div>
-    <div class="mtcard"><div class="fr"><img src="mt_danke.jpg" alt="Junge Hand hält ältere Hand mit Ehering, darunter ein Herz aus einer Stimme" loading="lazy"></div><h3>Halt geben</h3><p>Für die Mama, die immer da war.</p></div>
-    <div class="mtcard"><div class="fr"><img src="mt_herz.jpg" alt="Eine junge und eine ältere Hand formen zusammen ein Herz" loading="lazy"></div><h3>Herz an Herz</h3><p>Zwei Generationen, ein Herz.</p></div>
-    <div class="mtcard"><div class="fr"><img src="mt_bluete.jpg" alt="Kinderhand reicht eine rote Gerbera, darunter ein Herz in Orange und Rot" loading="lazy"></div><h3>Für dich, Mama</h3><p>Die Blume, die nie verblüht.</p></div>
+    <div class="mtcard"><div class="fr zoomable" data-big="mt_haende_gross.jpg"><img src="mt_haende.jpg" alt="Babyhand in Mamas Hand, darunter ein Herz aus einer Stimme" loading="lazy"><span class="zhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Vergrößern</span></div><h3>Kleine Hand</h3><p>Für junge Familien – auch von Papa im Namen der Kleinen.</p></div>
+    <div class="mtcard"><div class="fr zoomable" data-big="mt_danke_gross.jpg"><img src="mt_danke.jpg" alt="Junge Hand hält ältere Hand mit Ehering, darunter ein Herz aus einer Stimme" loading="lazy"><span class="zhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Vergrößern</span></div><h3>Halt geben</h3><p>Für die Mama, die immer da war.</p></div>
+    <div class="mtcard"><div class="fr zoomable" data-big="mt_herz_gross.jpg"><img src="mt_herz.jpg" alt="Eine junge und eine ältere Hand formen zusammen ein Herz" loading="lazy"><span class="zhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Vergrößern</span></div><h3>Herz an Herz</h3><p>Zwei Generationen, ein Herz.</p></div>
+    <div class="mtcard"><div class="fr zoomable" data-big="mt_bluete_gross.jpg"><img src="mt_bluete.jpg" alt="Kinderhand reicht eine rote Gerbera, darunter ein Herz in Orange und Rot" loading="lazy"><span class="zhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Vergrößern</span></div><h3>Für dich, Mama</h3><p>Die Blume, die nie verblüht.</p></div>
   </div>
   <p class="mark" style="margin-top:22px">Symbolbilder mit Beispieltexten – dein Text und deine Namen stehen unten im Bild.</p>
 </div></section>
@@ -507,5 +517,16 @@ function sc2(){const p=Math.min(1,Math.max(0,scrollY/innerHeight)),h=hero.style;
 if(!reduce){addEventListener('scroll',sc,{passive:true});sc2()}else{const h=hero.style;h.setProperty('--dm','.5');h.setProperty('--wo','.85');document.getElementById('rv').pause()}
 }
 </script>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Bild vergrößert"><button class="x" aria-label="Schließen">×</button><div class="in"><img alt=""></div><div class="lbcap">Tippe aufs Bild für Details</div></div>
+<script>(()=>{const lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('.lbcap');
+function open(src,alt){lb.classList.remove('big');im.src=src;im.alt=alt||'';cap.textContent='Tippe aufs Bild, um noch näher heranzugehen';lb.classList.add('on');document.documentElement.style.overflow='hidden'}
+function close(){lb.classList.remove('on','big');document.documentElement.style.overflow=''}
+document.querySelectorAll('[data-big]').forEach(el=>{el.addEventListener('click',()=>{const i=el.tagName==='IMG'?el:el.querySelector('img');open(el.dataset.big,i&&i.alt)})});
+im.addEventListener('click',e=>{e.stopPropagation();if(lb.classList.contains('big')){lb.classList.remove('big');cap.textContent='Tippe aufs Bild, um noch näher heranzugehen';return}
+const r=im.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;lb.classList.add('big');cap.textContent='Wischen zum Verschieben · Tippen zum Verkleinern';
+const w=Math.max(im.naturalWidth,innerWidth*1.6);im.style.width=Math.min(im.naturalWidth,w)+'px';requestAnimationFrame(()=>{lb.scrollLeft=fx*im.offsetWidth-innerWidth/2;lb.scrollTop=56+fy*im.offsetHeight-innerHeight/2})});
+lb.addEventListener('click',e=>{if(e.target===im)return;close()});lb.querySelector('.x').addEventListener('click',close);
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+new MutationObserver(()=>{if(!lb.classList.contains('big'))im.style.width=''}).observe(lb,{attributes:true});})();</script>
 </body>
 </html>
