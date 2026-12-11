@@ -123,12 +123,12 @@ html,body{overflow-x:clip;max-width:100%}.hero,.over,.hgrid{overflow-x:clip}
 .cap{position:absolute;left:0;right:0;top:9%;text-align:center;font:500 clamp(8px,.85vw,11px) Manrope,sans-serif;letter-spacing:.14em;color:#5a0f22;opacity:0;transition:opacity .5s}
 .frame{position:absolute;left:8%;top:4%;width:72%;aspect-ratio:3/4;background:linear-gradient(145deg,#2a1a1e,#120709);padding:4.5%;border-radius:3px;box-shadow:0 50px 90px -30px #000,0 10px 30px -12px rgba(0,0,0,.6),inset 0 0 0 1px #3a2226,inset 2px 2px 0 rgba(255,255,255,.06)}
 .frame::after{content:"";position:absolute;inset:4.5%;background:linear-gradient(115deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 70%,rgba(255,255,255,.08) 100%);pointer-events:none;mix-blend-mode:screen}
-.paper{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.paper{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;box-sizing:border-box;padding-bottom:26%}
 .paper>svg.w{width:86%;height:auto}
 .paper .t1{font:italic 400 clamp(15px,2vw,24px) "Playfair Display",Georgia,serif;margin-top:5%}
 .paper .t2{font-size:clamp(8px,.8vw,10px);letter-spacing:.2em;margin-top:4px;opacity:.7}
-.tap{position:absolute;right:10%;bottom:8%;width:14%;height:auto}
-.ring{position:absolute;right:30%;bottom:11%;width:12%;aspect-ratio:1;border-radius:50%;border:1.5px solid var(--rose);opacity:0}
+.tap{position:absolute;right:15%;bottom:12%;width:14%;height:auto}
+.ring{position:absolute;right:33%;bottom:15%;width:12%;aspect-ratio:1;border-radius:50%;border:1.5px solid var(--rose);opacity:0}
 .stage.ping .ring{animation:ring 1.8s ease-out 2}.stage.ping .ring.b{animation-delay:.35s}.stage.ping .ring.c{animation-delay:.7s}
 @keyframes ring{0%{transform:scale(.6);opacity:0}12%{opacity:.85}100%{transform:scale(2.8);opacity:0}}
 .phone{position:absolute;right:0;bottom:2%;width:24%;aspect-ratio:9/19;border-radius:18%/9%;background:linear-gradient(160deg,#3a3637,#0d0c0d);box-shadow:0 40px 70px -20px #000,inset 0 0 0 2px #4a4a4a,inset 3px 3px 0 rgba(255,255,255,.08);transform:translate(70%,40%) rotate(18deg);opacity:0;will-change:transform,opacity}
@@ -228,7 +228,7 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
 input[type=text]{width:100%;min-height:50px;font:16px Manrope,sans-serif;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .out{position:relative;border-radius:4px;aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#fff8ee,#fff0dc);box-shadow:0 0 0 14px #1a0d10,0 40px 70px -30px #5a0f22;margin:14px}
 .out>svg.w{width:78%;height:auto}
-.out b{font:italic 400 22px "Playfair Display",Georgia,serif;color:#5a0f22;margin-top:6%}
+.out b{font:italic 400 22px "Playfair Display",Georgia,serif;color:#5a0f22;margin-top:6%}.out{box-sizing:border-box;padding-bottom:20%}
 #status{font-size:15px;color:var(--soft);min-height:1.5em;margin:0}
 .wa{font-size:15px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px}
 .wa b{color:var(--ink);font-weight:600}
@@ -441,7 +441,7 @@ heart(document.getElementById('phWave'),amps(7,72),'#fff0dc','#e7a2ad',true);
   // phone in/out
   const pin=E(C((t-6.6)/2.8,0,1)),pout=E(C((t-13)/1,0,1)),p=pin*(1-pout);
   phone.style.opacity=p>0.01?1:0;
-  phone.style.transform=`translate(${(80-136*p).toFixed(1)}%,${(110-56*p).toFixed(1)}%) rotate(${(22-36*p).toFixed(1)}deg) rotateY(${(-25*(1-p)).toFixed(1)}deg)`;
+  phone.style.transform=`translate(${(80-150*p).toFixed(1)}%,${(110-74*p).toFixed(1)}%) rotate(${(22-36*p).toFixed(1)}deg) rotateY(${(-25*(1-p)).toFixed(1)}deg)`;
   const playing=t>8.8&&t<13.1;scr.style.opacity=playing?1:0;
   if(t>8.7&&t<9.1&&!pinged){pinged=true;stage.classList.remove('ping');void stage.offsetWidth;stage.classList.add('ping')}
   if(t<1)pinged=false;
