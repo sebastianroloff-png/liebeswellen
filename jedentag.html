@@ -198,7 +198,7 @@ html,body{overflow-x:clip;max-width:100%}.hero,.over,.hgrid{overflow-x:clip}
 .mcard{text-align:center}
 .mframe{background:#1a0d10;padding:6%;border-radius:3px;box-shadow:0 30px 60px -30px #5a0f22;aspect-ratio:3/4;transition:transform .4s ease}
 .mcard:hover .mframe{transform:scale(1.035)}
-.mpaper{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%}
+.mpaper{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%;box-sizing:border-box;padding-bottom:24%}
 .mpaper>svg.w{width:80%;height:auto}
 .mpaper b{font:italic 400 clamp(15px,1.7vw,20px) "Playfair Display",Georgia,serif}
 .mcard h3{font-size:23px;margin-top:20px}
@@ -266,7 +266,7 @@ input[type=text]{width:100%;min-height:50px;font:16px Manrope,sans-serif;padding
 .sopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:900px}
 .sopts .box{display:block;padding:26px 28px}
 .sopts h3{font-size:24px}
-.sopts .eur{font:400 44px "Playfair Display",Georgia,serif;margin:4px 0 8px;white-space:nowrap}
+.sopts .eur{font:400 44px "Playfair Display",Georgia,serif;margin:4px 0 8px;white-space:nowrap}.vf{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#1f7a4d;background:#e6f4ec;border-radius:99px;padding:5px 11px;margin:-2px 0 12px}.vf:before{content:"✓"}
 .sopts ul{padding-left:18px;margin:0;opacity:.9;font-size:15px}
 .sopts li{margin:3px 0}
 .pay{margin-top:34px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:900px}
@@ -290,11 +290,11 @@ input[type=text]{width:100%;min-height:50px;font:16px Manrope,sans-serif;padding
   </div>
   <p class="olbl">2 · Deine Größe</p>
   <div class="sopts" role="radiogroup" aria-label="Größe">
-    <label class="opt"><input type="radio" name="size" value="a4"><span class="box"><h3>Gerahmt A4</h3><div class="eur">49&nbsp;€</div><ul><li>Fertig gerahmt, sofort aufhängbar</li><li>Inkl. bespieltem Chip mit deiner persönlichen Nachricht, unsichtbar im Rahmen</li><li>In Geschenkverpackung</li></ul></span></label>
-    <label class="opt"><input type="radio" name="size" value="rahmen" checked><span class="box"><h3>Gerahmt 30&nbsp;×&nbsp;40</h3><div class="eur">69&nbsp;€</div><ul><li>Fertig gerahmt, sofort aufhängbar</li><li>Inkl. bespieltem Chip mit deiner persönlichen Nachricht, unsichtbar im Rahmen</li><li>In Geschenkverpackung</li></ul></span></label>
+    <label class="opt"><input type="radio" name="size" value="a4"><span class="box"><h3>Gerahmt A4</h3><div class="eur">54,90&nbsp;€</div><div class="vf">Versandkostenfrei</div><ul><li>Fertig gerahmt, sofort aufhängbar</li><li>Inkl. bespieltem Chip mit deiner persönlichen Nachricht, unsichtbar im Rahmen</li><li>In Geschenkverpackung</li></ul></span></label>
+    <label class="opt"><input type="radio" name="size" value="rahmen" checked><span class="box"><h3>Gerahmt 30&nbsp;×&nbsp;40</h3><div class="eur">74,90&nbsp;€</div><div class="vf">Versandkostenfrei</div><ul><li>Fertig gerahmt, sofort aufhängbar</li><li>Inkl. bespieltem Chip mit deiner persönlichen Nachricht, unsichtbar im Rahmen</li><li>In Geschenkverpackung</li></ul></span></label>
   </div>
   <div class="pay">
-    <a class="btn light" id="payBtn" href="#">Sicher bezahlen · 69&nbsp;€</a>
+    <a class="btn light" id="payBtn" href="#">Sicher bezahlen · 74,90&nbsp;€</a>
     <small>Versandkostenfrei in Deutschland · Karte, PayPal, Apple Pay, Google Pay oder Klarna. Deinen Text fürs Bild und deine Handynummer gibst du beim Bezahlen ein.</small>
     <p id="payMsg" role="status"></p>
   </div>
@@ -441,7 +441,7 @@ heart(document.getElementById('phWave'),amps(7,72),'#fff0dc','#e7a2ad',true);
   // phone in/out
   const pin=E(C((t-6.6)/2.8,0,1)),pout=E(C((t-13)/1,0,1)),p=pin*(1-pout);
   phone.style.opacity=p>0.01?1:0;
-  phone.style.transform=`translate(${(80-150*p).toFixed(1)}%,${(110-74*p).toFixed(1)}%) rotate(${(22-36*p).toFixed(1)}deg) rotateY(${(-25*(1-p)).toFixed(1)}deg)`;
+  phone.style.transform=`translate(${(80-142*p).toFixed(1)}%,${(110-64*p).toFixed(1)}%) rotate(${(22-36*p).toFixed(1)}deg) rotateY(${(-25*(1-p)).toFixed(1)}deg)`;
   const playing=t>8.8&&t<13.1;scr.style.opacity=playing?1:0;
   if(t>8.7&&t<9.1&&!pinged){pinged=true;stage.classList.remove('ping');void stage.offsetWidth;stage.classList.add('ping')}
   if(t<1)pinged=false;
@@ -464,9 +464,9 @@ const my=document.getElementById('myWave');
 heart(my,amps(42,120),'#e7a2ad','#5a0f22');
 const txt=document.getElementById('txt'),myTxt=document.getElementById('myTxt');
 txt.addEventListener('input',()=>{myTxt.textContent=txt.value||' '});
-const LINKS={a4:'https://buy.stripe.com/9B65kC8eVfyh8UK2mF5Ne00',rahmen:'https://buy.stripe.com/9B6fZgbr7gCl5Iy9P75Ne01'};
+const LINKS={a4:'https://buy.stripe.com/4gMdR8br7bi1db0bXf5Ne03',rahmen:'https://buy.stripe.com/8x24gy3YF5XHdb0e5n5Ne04'};
 const payBtn=document.getElementById('payBtn'),payMsg=document.getElementById('payMsg');
-function upd(){const m=document.querySelector('input[name=motiv]:checked').value,z=document.querySelector('input[name=size]:checked').value,u=LINKS[z]?LINKS[z]+'?client_reference_id=alltag-'+m:'';payBtn.textContent='Sicher bezahlen · '+(z==='a4'?'49':'69')+'\u00a0€';payBtn.href=u||'#';payMsg.textContent=''}
+function upd(){const m=document.querySelector('input[name=motiv]:checked').value,z=document.querySelector('input[name=size]:checked').value,u=LINKS[z]?LINKS[z]+'?client_reference_id=alltag-'+m:'';payBtn.textContent='Sicher bezahlen · '+(z==='a4'?'54,90':'74,90')+'\u00a0€';payBtn.href=u||'#';payMsg.textContent=''}
 document.querySelectorAll('input[name=motiv],input[name=size]').forEach(r=>r.addEventListener('change',upd));upd();
 payBtn.addEventListener('click',e=>{if(payBtn.getAttribute('href')==='#'){e.preventDefault();payMsg.textContent='Die Bezahlung wird gerade eingerichtet – bald geht es hier direkt los.'}});
 document.querySelectorAll('a[href="#impressum"],a[href="#agb"],a[href="#datenschutz"]').forEach(a=>a.addEventListener('click',()=>{const el=document.getElementById(a.getAttribute('href').slice(1));if(el)el.open=true}));
