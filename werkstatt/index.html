@@ -25,7 +25,7 @@ button,.btn{appearance:none;border:0;border-radius:999px;padding:11px 18px;font:
 button.sec{background:#f3e6e2;color:var(--ink)}button:disabled{opacity:.35;cursor:not-allowed}
 .prev{position:sticky;top:16px;text-align:center}
 #cv{max-width:100%;max-height:78vh;box-shadow:0 30px 60px -30px rgba(60,10,20,.45);border:14px solid #1d0f12;background:#fff}
-.out{font-size:14px}.out code{background:#f6ecea;padding:3px 8px;border-radius:6px;word-break:break-all}
+.out{font-size:14px}.out code{display:block;background:#f6ecea;padding:8px 10px;border-radius:6px;font-size:12.5px;white-space:nowrap;overflow-x:auto;margin:6px 0 8px}
 .ok{color:#1f7a4d}.err{color:#b3261e}
 details{margin-top:8px}summary{cursor:pointer;color:var(--soft);font-size:13px}
 ol{padding-left:18px;margin:6px 0}small{color:var(--soft)}
@@ -190,7 +190,7 @@ const L=[...s.querySelectorAll('line')];let X,N,D,F,lv=0;function hook(){if(X)re
 a.play().catch(()=>{});<\/script></body></html>`;
 }
 function b64(buf){let s='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}
-function showLink(id,note){const url=`${SITE}/h/${id}/`;$('out').innerHTML=`<p>${note}</p><p>Chip-Link: <code id="lnk">${url}</code> <button class="sec" id="bCp">Kopieren</button></p>`;
+function showLink(id,note){const url=`${SITE}/h/${id}/`;$('out').innerHTML=`<p>${note}</p><p>Chip-Link:<code id="lnk">${url}</code><button class="sec" id="bCp">Kopieren</button></p>`;
  $('bCp').onclick=()=>navigator.clipboard.writeText(url);addLog(id,url)}
 $('bZip').onclick=async()=>{const id=newId(),z=new JSZip(),f=z.folder('h').folder(id);f.file('index.html',playerHtml());f.file('stimme.mp3',MP3);dl(await z.generateAsync({type:'blob'}),`abspielseite_${id}.zip`);
  showLink(id,'ZIP entpacken und den Ordner <b>h</b> auf github.com → liebeswellen → „Add file“ → „Upload files“ ziehen. Nach ca. 1 Minute ist die Seite live.')};
